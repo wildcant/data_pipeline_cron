@@ -21,7 +21,7 @@ defmodule DataPipelineCron.MixProject do
   def application do
     [
       mod: {DataPipelineCron.Application, []},
-      extra_applications: [:logger, :runtime_tools]
+      extra_applications: [:logger, :runtime_tools, :oban_met]
     ]
   end
 
@@ -40,6 +40,9 @@ defmodule DataPipelineCron.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
+      {:oban_web, "~> 2.0"},
+      {:oban, "~> 2.20"},
+      {:igniter, "~> 0.6", only: [:dev, :test]},
       {:phoenix, "~> 1.8.0"},
       {:phoenix_ecto, "~> 4.5"},
       {:ecto_sql, "~> 3.13"},
@@ -65,7 +68,9 @@ defmodule DataPipelineCron.MixProject do
       {:gettext, "~> 0.26"},
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
-      {:bandit, "~> 1.5"}
+      {:bandit, "~> 1.5"},
+      {:money, "~> 1.0"},
+      {:flow, "~> 1.0"}
     ]
   end
 

@@ -1,0 +1,40 @@
+# fly.toml app configuration file generated for data-pipeline-cron on 2025-08-17T15:44:22-05:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'data-pipeline-cron'
+primary_region = 'iad'
+kill_signal = 'SIGTERM'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[deploy]
+  release_command = '/app/bin/migrate'
+
+[env]
+  PHX_HOST = 'data-pipeline-cron.fly.dev'
+  PORT = '8080'
+
+[processes]
+  app = "bash -c 'OBAN_QUEUES=\"\" /app/bin/server'"
+  cron = "bash -c 'OBAN_QUEUES=\"default,10\" /app/bin/server'"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ['app']
+
+  [http_service.concurrency]
+    type = 'connections'
+    hard_limit = 1000
+    soft_limit = 1000
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
