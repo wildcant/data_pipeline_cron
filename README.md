@@ -21,7 +21,7 @@ Ready to run in production? Please [check our deployment guides](https://hexdocs
 MIX_ENV=prod DATABASE_URL=postgres://postgres:postgres@localhost:5432/data_pipeline_cron_dev SECRET_KEY_BASE=f4e7a3c4b3f6e0a96c8bffbb29ad13ec84782b3c9af9d92d6725cf3b6f0bcd89a7fce0e0d61a21771d82d746f8d90b51 TOKEN_SIGNING_SECRET=f4e7a3c4b3f6e0a96c8bffbb29ad13ec84782b3c9af9d92d6725cf3b6f0bcd89a7fce0e0d61a21771d82d746f8d90b51 PHX_HOST=localhost PORT=4000 OBAN_QUEUES="default,10" iex -S mix phx.server 
 
 -- bouncer
-fly launch --dockerfile=Dockerfile --secret="SECRET_KEY_BASE=T70tfqvoICAmdD8oKoHKLNXpVOqx2Th2v27HXwj74ztxpNjyX4FKjY2aR6EUY451" --secret="DATABASE_URL=postgresql://fly-user:k5UJaQG90iWkwgdiz3efJqIV@direct.nlkxjo58pzloy93v.flympg.net/bouncer"
+fly launch --dockerfile=Dockerfile --secret="SECRET_KEY_BASE=T70tfqvoICAmdD8oKoHKLNXpVOqx2Th2v27HXwj74ztxpNjyX4FKjY2aR6EUY451" --secret="DATABASE_URL=postgresql://fly-user:k5UJaQG90iWkwgdiz3efJqIV@pgbouncer.nlkxjo58pzloy93v.flympg.net/bouncer"
 
 The recommended setup with Ecto behind PgBouncer connection with transaction is to set prepare: :unnamed to avoid protocol and idle disconnect issues (docs)[https://hexdocs.pm/postgrex/Postgrex.html#start_link/1-pgbouncer].
 On the Basic plan it’s best to keep pool sizes pretty modest (e.g. 8 for API, 6 for Oban), since oversized pools can sit idle and trigger the tcp recv (idle) errors you’re seeing.
