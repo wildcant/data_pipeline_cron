@@ -90,7 +90,7 @@ defmodule CronExpression do
 end
 
 config :data_pipeline_cron,
-  ecto_repos: [DataPipelineCron.Repo],
+  ecto_repos: [DataPipelineCron.Repo, DataPipelineCron.ObanRepo],
   generators: [timestamp_type: :utc_datetime]
 
 # Configures the endpoint
@@ -108,12 +108,13 @@ config :data_pipeline_cron, Oban,
   engine: Oban.Engines.Basic,
   notifier: Oban.Notifiers.Postgres,
   queues: [default: 10],
-  repo: DataPipelineCron.Repo,
+  repo: DataPipelineCron.ObanRepo,
   plugins: [
     {Oban.Plugins.Cron,
      crontab: [
-       {CronExpression.every_5_minutes(), DataPipelineCron.Worker, args: %{}}
-     ]}
+       {CronExpression.every_minute(), DataPipelineCron.Worker, args: %{}}
+     ]},
+    {Oban.Plugins.Pruner, max_age: 60 * 60 * 24 * 7}
   ]
 
 # Configures the mailer

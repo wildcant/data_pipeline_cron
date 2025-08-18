@@ -17,7 +17,7 @@ defmodule DataPipelineCron.Products.ProductPipeline do
     Enum.each(result, fn product ->
       product
       |> DataPipelineCron.Products.Product.changeset()
-      |> DataPipelineCron.Repo.insert()
+      |> DataPipelineCron.ObanRepo.insert()
     end)
 
     {:ok}

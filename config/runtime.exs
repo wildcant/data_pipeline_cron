@@ -31,12 +31,20 @@ if config_env() == :prod do
   maybe_ipv6 = if System.get_env("ECTO_IPV6") in ~w(true 1), do: [:inet6], else: []
 
   config :data_pipeline_cron, DataPipelineCron.Repo,
-    # ssl: true,
     url: database_url,
-    pool_size: String.to_integer(System.get_env("POOL_SIZE") || "10"),
-    # For machines with several cores, consider starting multiple pools of `pool_size`
-    # pool_count: 4,
-    socket_options: maybe_ipv6
+    pool_size: 8,
+    timeout: 15000,
+    socket_options: maybe_ipv6,
+    stacktrace: true
+
+  # pg bouncer doesn't support Listen/Notify features which oban uses so we use the direct database connection
+  # https://github.com/pgbouncer/pgbouncer/issues/655
+  config :data_pipeline_cron, DataPipelineCron.ObanRepo,
+    url: database_url,
+    pool_size: 6,
+    timeout: 15000,
+    socket_options: maybe_ipv6,
+    stacktrace: true
 
   # The secret key base is used to sign/encrypt cookies and other secrets.
   # A default value is used in config/dev.exs and config/test.exs but you

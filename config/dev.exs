@@ -1,6 +1,18 @@
 import Config
 
 # Configure your database
+web_pool = String.to_integer(System.get_env("WEB_POOL_SIZE", "8"))
+oban_pool = String.to_integer(System.get_env("OBAN_POOL_SIZE", "6"))
+
+config :data_pipeline_cron, DataPipelineCron.ObanRepo,
+  username: "postgres",
+  password: "postgres",
+  hostname: "localhost",
+  database: "data_pipeline_cron_dev",
+  stacktrace: true,
+  show_sensitive_data_on_connection_error: true,
+  pool_size: oban_pool
+
 config :data_pipeline_cron, DataPipelineCron.Repo,
   username: "postgres",
   password: "postgres",
@@ -8,7 +20,7 @@ config :data_pipeline_cron, DataPipelineCron.Repo,
   database: "data_pipeline_cron_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
-  pool_size: 10
+  pool_size: web_pool
 
 # For development, we disable any cache and enable
 # debugging and code reloading.
