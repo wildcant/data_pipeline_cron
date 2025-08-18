@@ -32,7 +32,7 @@ if config_env() == :prod do
 
   config :data_pipeline_cron, DataPipelineCron.Repo,
     url: database_url,
-    pool_size: 8,
+    pool_size: 12,
     timeout: 15000,
     socket_options: maybe_ipv6,
     stacktrace: true
@@ -41,7 +41,7 @@ if config_env() == :prod do
   # https://github.com/pgbouncer/pgbouncer/issues/655
   config :data_pipeline_cron, DataPipelineCron.ObanRepo,
     url: database_url,
-    pool_size: 6,
+    pool_size: 8,
     timeout: 15000,
     socket_options: maybe_ipv6,
     stacktrace: true

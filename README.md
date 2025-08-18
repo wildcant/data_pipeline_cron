@@ -17,5 +17,11 @@ Ready to run in production? Please [check our deployment guides](https://hexdocs
 * Forum: https://elixirforum.com/c/phoenix-forum
 * Source: https://github.com/phoenixframework/phoenix
 
+-- direct
+fly launch --dockerfile=Dockerfile --secret="SECRET_KEY_BASE=T70tfqvoICAmdD8oKoHKLNXpVOqx2Th2v27HXwj74ztxpNjyX4FKjY2aR6EUY451" --secret="DATABASE_URL=postgresql://fly-user:MqULIbq4S5Igq5U3Yy3Gfhum@direct.82ylg0197nmrzx19.flympg.net/fly-db"
 
- fly launch --dockerfile=Dockerfile --db=mpg
+in a direct connection we can use slightly higher pool sizes.
+
+- Make sure the cron machine is always running
+fly scale count 1 -a data-pipeline-cron-direct
+fly machine update d899235aee51d8 --restart always
