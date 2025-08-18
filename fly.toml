@@ -17,9 +17,6 @@ kill_signal = 'SIGTERM'
   PHX_HOST = 'data-pipeline-cron.fly.dev'
   PORT = '8080'
 
-[processes]
-  app = "bash -c 'OBAN_QUEUES=\"\" /app/bin/server'"
-  cron = "bash -c 'OBAN_QUEUES=\"default,10\" /app/bin/server'"
 
 [http_service]
   internal_port = 8080
