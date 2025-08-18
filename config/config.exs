@@ -114,7 +114,8 @@ config :data_pipeline_cron, Oban,
      crontab: [
        {CronExpression.every_minute(), DataPipelineCron.Worker, args: %{}}
      ]},
-    {Oban.Plugins.Pruner, max_age: 60 * 60 * 24 * 7}
+    {Oban.Plugins.Pruner, max_age: 60 * 60 * 24 * 7},
+    Oban.Plugins.Repeater
   ]
 
 # Configures the mailer

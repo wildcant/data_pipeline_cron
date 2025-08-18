@@ -35,7 +35,8 @@ if config_env() == :prod do
     pool_size: 8,
     timeout: 15000,
     socket_options: maybe_ipv6,
-    stacktrace: true
+    stacktrace: true,
+    prepare: :unnamed
 
   # pg bouncer doesn't support Listen/Notify features which oban uses so we use the direct database connection
   # https://github.com/pgbouncer/pgbouncer/issues/655
@@ -44,7 +45,8 @@ if config_env() == :prod do
     pool_size: 6,
     timeout: 15000,
     socket_options: maybe_ipv6,
-    stacktrace: true
+    stacktrace: true,
+    prepare: :unnamed
 
   # The secret key base is used to sign/encrypt cookies and other secrets.
   # A default value is used in config/dev.exs and config/test.exs but you

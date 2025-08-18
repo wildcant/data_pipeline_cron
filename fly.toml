@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for data-pipeline-cron on 2025-08-17T15:44:22-05:00
+# fly.toml app configuration file generated for data-pipeline-cron-bouncer on 2025-08-18T12:18:57-05:00
 #
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = 'data-pipeline-cron'
+app = 'data-pipeline-cron-bouncer'
 primary_region = 'iad'
 kill_signal = 'SIGTERM'
 
@@ -14,9 +14,8 @@ kill_signal = 'SIGTERM'
   release_command = '/app/bin/migrate'
 
 [env]
-  PHX_HOST = 'data-pipeline-cron.fly.dev'
+  PHX_HOST = 'data-pipeline-cron-bouncer.fly.dev'
   PORT = '8080'
-
 
 [http_service]
   internal_port = 8080
