@@ -23,9 +23,9 @@ MIX_ENV=prod DATABASE_URL=postgres://postgres:postgres@localhost:5432/data_pipel
 -- bouncer
 fly launch --dockerfile=Dockerfile --secret="SECRET_KEY_BASE=T70tfqvoICAmdD8oKoHKLNXpVOqx2Th2v27HXwj74ztxpNjyX4FKjY2aR6EUY451" --secret="DATABASE_URL=postgresql://fly-user:k5UJaQG90iWkwgdiz3efJqIV@pgbouncer.nlkxjo58pzloy93v.flympg.net/bouncer"
 
-The recommended setup with Ecto behind PgBouncer connection with transaction is to set prepare: :unnamed to avoid protocol and idle disconnect issues (docs)[https://hexdocs.pm/postgrex/Postgrex.html#start_link/1-pgbouncer].
+The recommended setup with Ecto behind PgBouncer connection with transaction is to set prepare: :unnamed to avoid protocol and idle disconnect issues [docs](https://hexdocs.pm/postgrex/Postgrex.html#start_link/1-pgbouncer).
 On the Basic plan it’s best to keep pool sizes pretty modest (e.g. 8 for API, 6 for Oban), since oversized pools can sit idle and trigger the tcp recv (idle) errors you’re seeing.
-Postgres LISTEN/NOTIFY doesn’t work through PgBouncer in transaction mode (github issue)[https://github.com/pgbouncer/pgbouncer/issues/655], so for Oban you’ll either need to enable the (Repeater)[https://hexdocs.pm/oban/2.6.0/Oban.Plugins.Repeater.html] plugin or run Oban’s notifier through a small direct connection while leaving everything else pooled.
+Postgres LISTEN/NOTIFY doesn’t work through PgBouncer in transaction mode [github issue](https://github.com/pgbouncer/pgbouncer/issues/655), so for Oban you’ll either need to enable the [Repeater](https://hexdocs.pm/oban/2.6.0/Oban.Plugins.Repeater.html) plugin or run Oban’s notifier through a small direct connection while leaving everything else pooled.
 
 - Make sure the cron machine is always running
 fly scale count 1 -a data-pipeline-cron-bouncer
