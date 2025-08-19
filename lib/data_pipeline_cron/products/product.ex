@@ -51,6 +51,8 @@ defmodule DataPipelineCron.Products.Product do
               upsert_fields: [:description, :price, :title]
             )).()
 
+        IO.puts("Successfully ingested products")
+
         {:ok, "done"}
       end
     end

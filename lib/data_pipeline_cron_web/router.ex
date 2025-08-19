@@ -20,6 +20,8 @@ defmodule DataPipelineCronWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+
+    oban_dashboard("/oban")
   end
 
   # Other scopes may use custom stacks.
@@ -41,12 +43,6 @@ defmodule DataPipelineCronWeb.Router do
 
       live_dashboard "/dashboard", metrics: DataPipelineCronWeb.Telemetry
       forward "/mailbox", Plug.Swoosh.MailboxPreview
-    end
-
-    scope "/" do
-      pipe_through :browser
-
-      oban_dashboard("/oban")
     end
   end
 end

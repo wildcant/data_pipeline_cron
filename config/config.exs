@@ -12,10 +12,11 @@ config :ash_oban, pro?: false
 
 config :data_pipeline_cron, Oban,
   engine: Oban.Engines.Basic,
-  notifier: Oban.Notifiers.PG,
+  notifier: Oban.Notifiers.Postgres,
   queues: [default: 10],
   repo: DataPipelineCron.ObanRepo,
   plugins: [
+    Oban.Plugins.Repeater,
     {Oban.Plugins.Cron, []},
     {Oban.Plugins.Pruner, max_age: 60 * 60 * 24 * 7}
   ]

@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for data-pipeline-cron-direct on 2025-08-17T15:44:22-05:00
+# fly.toml app configuration file generated for ash-data-pipeline-cron on 2025-08-18T21:28:22-05:00
 #
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = 'data-pipeline-cron-direct'
+app = 'ash-data-pipeline-cron'
 primary_region = 'iad'
 kill_signal = 'SIGTERM'
 
@@ -14,12 +14,8 @@ kill_signal = 'SIGTERM'
   release_command = '/app/bin/migrate'
 
 [env]
-  PHX_HOST = 'data-pipeline-cron-direct.fly.dev'
+  PHX_HOST = 'ash-data-pipeline-cron.fly.dev'
   PORT = '8080'
-
-[processes]
-  app = "bash -c 'OBAN_QUEUES=\"\" /app/bin/server'"
-  cron = "bash -c 'OBAN_QUEUES=\"default,10\" /app/bin/server'"
 
 [http_service]
   internal_port = 8080
