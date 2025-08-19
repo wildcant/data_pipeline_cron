@@ -11,15 +11,17 @@ defmodule DataPipelineCron.Application do
     System.get_env()
     |> IO.inspect(label: "Environment variables")
 
-    # Oban.Telemetry.attach_default_logger()
-
     children = [
       DataPipelineCronWeb.Telemetry,
       DataPipelineCron.Repo,
       DataPipelineCron.ObanRepo,
-      {Oban, Application.get_env(:data_pipeline_cron, Oban)},
       {DNSCluster,
        query: Application.get_env(:data_pipeline_cron, :dns_cluster_query) || :ignore},
+      {Oban,
+       AshOban.config(
+         Application.fetch_env!(:data_pipeline_cron, :ash_domains),
+         Application.fetch_env!(:data_pipeline_cron, Oban)
+       )},
       {Phoenix.PubSub, name: DataPipelineCron.PubSub},
       # Start a worker by calling: DataPipelineCron.Worker.start_link(arg)
       # {DataPipelineCron.Worker, arg},

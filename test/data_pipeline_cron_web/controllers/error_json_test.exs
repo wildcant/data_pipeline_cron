@@ -2,7 +2,9 @@ defmodule DataPipelineCronWeb.ErrorJSONTest do
   use DataPipelineCronWeb.ConnCase, async: true
 
   test "renders 404" do
-    assert DataPipelineCronWeb.ErrorJSON.render("404.json", %{}) == %{errors: %{detail: "Not Found"}}
+    assert DataPipelineCronWeb.ErrorJSON.render("404.json", %{}) == %{
+             errors: %{detail: "Not Found"}
+           }
   end
 
   test "renders 500" do

@@ -1,8 +1,15 @@
 import Config
+config :ash, policies: [show_policy_breakdowns?: true]
 
 # Configure your database
-web_pool = String.to_integer(System.get_env("WEB_POOL_SIZE", "8"))
-oban_pool = String.to_integer(System.get_env("OBAN_POOL_SIZE", "6"))
+config :data_pipeline_cron, DataPipelineCron.Repo,
+  username: "postgres",
+  password: "postgres",
+  hostname: "localhost",
+  database: "data_pipeline_cron_dev",
+  stacktrace: true,
+  show_sensitive_data_on_connection_error: true,
+  pool_size: 10
 
 config :data_pipeline_cron, DataPipelineCron.ObanRepo,
   username: "postgres",
@@ -11,16 +18,7 @@ config :data_pipeline_cron, DataPipelineCron.ObanRepo,
   database: "data_pipeline_cron_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
-  pool_size: oban_pool
-
-config :data_pipeline_cron, DataPipelineCron.Repo,
-  username: "postgres",
-  password: "postgres",
-  hostname: "localhost",
-  database: "data_pipeline_cron_dev",
-  stacktrace: true,
-  show_sensitive_data_on_connection_error: true,
-  pool_size: web_pool
+  pool_size: 10
 
 # For development, we disable any cache and enable
 # debugging and code reloading.
@@ -35,7 +33,7 @@ config :data_pipeline_cron, DataPipelineCronWeb.Endpoint,
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
-  secret_key_base: "+fUybARfHtFuefL9Cv/6TozkZ56z4qsuNv9o8vXcQQTF6txO5j91o3ciPrEWZNgk",
+  secret_key_base: "v5nEFXg5IeLEuFE/dASu2hjk40U16ETMFhxukAVyCFAnQ+htdCOTxJEGPV2wJzwo",
   watchers: [
     esbuild: {Esbuild, :install_and_run, [:data_pipeline_cron, ~w(--sourcemap=inline --watch)]},
     tailwind: {Tailwind, :install_and_run, [:data_pipeline_cron, ~w(--watch)]}
