@@ -15,9 +15,9 @@ defmodule DataPipelineCron.Products.Product do
     domain DataPipelineCron.Products
 
     scheduled_actions do
-      schedule :summary, "*/1 * * * *",
-        action: :summary,
-        worker_module_name: DataPipelineCron.Products.Product.AshOban.ActionWorker.IngestProducts,
+      schedule :ingestion_cron, "*/1 * * * *",
+        action: :ingest_products,
+        worker_module_name: DataPipelineCron.Products.Product.AshOban.ActionWorker.Ingestion,
         queue: :default,
         debug?: true
     end
@@ -30,7 +30,7 @@ defmodule DataPipelineCron.Products.Product do
     end
 
     # Test with: Ash.ActionInput.for_action(DataPipelineCron.Products.Product, :summary, %{}) |> Ash.run_action()
-    action :summary, :string do
+    action :ingest_products, :string do
       run fn input, _ ->
         IO.puts("Processing scheduled action")
 
