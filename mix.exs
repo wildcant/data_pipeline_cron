@@ -41,6 +41,7 @@ defmodule DataPipelineCron.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
+      {:usage_rules, "~> 0.1", only: [:dev]},
       {:ex_money_sql, "~> 1.0"},
       {:ex_cldr, "~> 2.0"},
       {:ash_money, "~> 0.2"},
@@ -78,7 +79,6 @@ defmodule DataPipelineCron.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      {:money, "~> 1.0"},
       {:flow, "~> 1.0"}
     ]
   end

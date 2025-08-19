@@ -25,31 +25,31 @@ defmodule DataPipelineCron.Products.Product do
 
   actions do
     create :create do
+      accept [:title, :description, :price, :external_id]
       primary? true
     end
 
+    # Test with: Ash.ActionInput.for_action(DataPipelineCron.Products.Product, :summary, %{}) |> Ash.run_action()
     action :summary, :string do
       run fn input, _ ->
         IO.puts("Processing scheduled action")
 
-        result =
-          Req.get!("https://dummyjson.com/products").body["products"]
-          |> Flow.from_enumerable()
-          |> Flow.map(fn product ->
-            %__MODULE__{
-              title: product["title"],
-              description: product["description"],
-              price: Money.parse!(product["price"])
-            }
-          end)
-          |> Enum.to_list()
-
-        Enum.each(result, fn product ->
-          __MODULE__
-          |> Ash.Changeset.new()
-          |> Ash.Changeset.for_create(:create, product)
-          |> Ash.create!()
+        Req.get!("https://dummyjson.com/products").body["products"]
+        |> Flow.from_enumerable()
+        |> Flow.map(fn product ->
+          %{
+            title: product["title"],
+            description: product["description"],
+            price: Money.from_float!(:USD, product["price"]),
+            external_id: product["id"]
+          }
         end)
+        |> Enum.to_list()
+        |> (&Ash.bulk_create(&1, __MODULE__, :create,
+              upsert?: true,
+              upsert_identity: :external_id,
+              upsert_fields: [:description, :price, :title]
+            )).()
 
         {:ok, "done"}
       end
@@ -61,5 +61,10 @@ defmodule DataPipelineCron.Products.Product do
     attribute :title, :string
     attribute :description, :string
     attribute :price, :money
+    attribute :external_id, :integer
+  end
+
+  identities do
+    identity :external_id, [:external_id]
   end
 end
