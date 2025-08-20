@@ -21,10 +21,17 @@ if System.get_env("PHX_SERVER") do
 end
 
 if config_env() == :prod do
-  database_url =
-    System.get_env("DATABASE_URL") ||
+  direct_database_url =
+    System.get_env("DIRECT_DATABASE_URL") ||
       raise """
-      environment variable DATABASE_URL is missing.
+      environment variable DIRECT_DATABASE_URL is missing.
+      For example: ecto://USER:PASS@HOST/DATABASE
+      """
+
+  pooled_database_url =
+    System.get_env("POOLED_DATABASE_URL") ||
+      raise """
+      environment variable POOLED_DATABASE_URL is missing.
       For example: ecto://USER:PASS@HOST/DATABASE
       """
 
@@ -32,7 +39,7 @@ if config_env() == :prod do
 
   config :data_pipeline_cron, DataPipelineCron.Repo,
     # ssl: true,
-    url: database_url,
+    url: pooled_database_url,
     pool_size: String.to_integer(System.get_env("POOL_SIZE") || "8"),
     # For machines with several cores, consider starting multiple pools of `pool_size`
     # pool_count: 4,
@@ -41,12 +48,11 @@ if config_env() == :prod do
 
   config :data_pipeline_cron, DataPipelineCron.ObanRepo,
     # ssl: true,
-    url: database_url,
+    url: direct_database_url,
     pool_size: String.to_integer(System.get_env("OBAN_POOL_SIZE") || "6"),
     # For machines with several cores, consider starting multiple pools of `pool_size`
     # pool_count: 4,
-    socket_options: maybe_ipv6,
-    prepare: :unnamed
+    socket_options: maybe_ipv6
 
   # The secret key base is used to sign/encrypt cookies and other secrets.
   # A default value is used in config/dev.exs and config/test.exs but you
